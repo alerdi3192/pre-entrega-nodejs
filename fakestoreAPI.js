@@ -5,7 +5,7 @@ export async function obtenerProductos() {
             method: "GET"
         })
         const data = await response.json()
-        console.log("Todos los productos: ")
+        console.log(`Los ${data.length} productos obtenidos son: `)
         data.map((producto) => {
             console.log(producto)
         })
@@ -22,7 +22,7 @@ export async function obtenerProducto(id) {
             method: "GET"
         })
         const data = await response.json()
-        console.log("Información del producto: ", data)
+        console.log(`Información del producto ${id.slice(9)}: `, data)
     } catch(error) {
         console.log(error)
     }
@@ -40,11 +40,12 @@ export async function agregarProducto(producto) {
             body: JSON.stringify(producto)
         })
         const data = await response.json()
-        console.log("Producto agregado: ", data)
+        console.log("Se agregó el producto: ", data)
     } catch(error) {
         console.log(error)
     }
 }
+
 /*
 agregarProducto({
     "title": "nombre de prueba",
@@ -60,7 +61,7 @@ export async function eliminarProducto(id) {
             method: "DELETE"
         })
         const data = await response.json()
-        console.log("Producto eliminado: ", data)
+        console.log(`Se ha eliminado el producto ${id.slice(9)}`, data)
     } catch (error) {
         console.log(error)
     }
